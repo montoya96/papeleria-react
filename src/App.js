@@ -24,8 +24,10 @@ function App() {
       fontFamily: "Arial, sans-serif",
       backgroundColor: "#f0f8ff", // fondo general azul claro
       minHeight: "100vh"
-    }}>
-      <h1 style={{ textAlign: "center", color: "#333" }}>Papelería App</h1>
+    }}><h1 style={{ textAlign: "center", color: "#333" }}>
+  Papelería App - Sprint 3 🚀
+</h1>
+      
 
       {/* Login */}
       <div style={{ 

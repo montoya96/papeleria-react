@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 
 function App() {
   const [usuario, setUsuario] = useState("");
@@ -6,127 +7,201 @@ function App() {
   const [carrito, setCarrito] = useState([]);
   const [mensajeCarrito, setMensajeCarrito] = useState("");
 
-  const productos = ["Cuaderno", "Lápiz", "Pluma", "Borrador"];
+  const productos = [
+    {
+      nombre: "Cuaderno Profesional",
+      precio: "$45",
+      imagen:
+        "https://cdn-icons-png.flaticon.com/512/2232/2232688.png",
+    },
+    {
+      nombre: "Lápiz HB",
+      precio: "$10",
+      imagen:
+        "https://cdn-icons-png.flaticon.com/512/2972/2972531.png",
+    },
+    {
+      nombre: "Pluma Azul",
+      precio: "$25",
+      imagen:
+        "https://cdn-icons-png.flaticon.com/512/599/599305.png",
+    },
+    {
+      nombre: "Borrador Escolar",
+      precio: "$15",
+      imagen:
+        "https://cdn-icons-png.flaticon.com/512/1828/1828919.png",
+    },
+  ];
 
+  // Agregar al carrito
   const agregarCarrito = (producto) => {
     setCarrito([...carrito, producto]);
-    setMensajeCarrito(`¡${producto} agregado al carrito!`);
-    setTimeout(() => setMensajeCarrito(""), 2000);
+
+    setMensajeCarrito(
+      `✅ ${producto} agregado al carrito`
+    );
+
+    setTimeout(() => {
+      setMensajeCarrito("");
+    }, 2000);
   };
 
-  const productosFiltrados = productos.filter((p) =>
-    p.toLowerCase().includes(busqueda.toLowerCase())
+  // Eliminar del carrito
+  const eliminarDelCarrito = (index) => {
+    const nuevoCarrito = carrito.filter(
+      (_, i) => i !== index
+    );
+    setCarrito(nuevoCarrito);
+  };
+
+  // Buscar productos
+  const productosFiltrados = productos.filter(
+    (producto) =>
+      producto.nombre
+        .toLowerCase()
+        .includes(busqueda.toLowerCase())
   );
 
   return (
-    <div style={{ 
-      padding: "20px", 
-      fontFamily: "Arial, sans-serif",
-      backgroundColor: "#f0f8ff", // fondo general azul claro
-      minHeight: "100vh"
-    }}><h1 style={{ textAlign: "center", color: "#333" }}>
-  Papelería App - Sprint 3 🚀
-</h1>
-      
+    <div className="container">
+      {/* HEADER */}
+      <header className="header">
+        <h1>📚 Sistema de Gestión de Papelería</h1>
 
-      {/* Login */}
-      <div style={{ 
-        marginBottom: "20px", 
-        backgroundColor: "#fff3cd", // fondo amarillo claro
-        padding: "15px", 
-        borderRadius: "8px",
-        border: "1px solid #ffeeba"
-      }}>
-        <h2>Login</h2>
-        <input
-          type="text"
-          placeholder="Usuario"
-          value={usuario}
-          onChange={(e) => setUsuario(e.target.value)}
-          style={{ padding: "5px", marginRight: "10px" }}
-        />
-        {usuario && <p>Bienvenido, <b>{usuario}</b>!</p>}
-      </div>
-
-      {/* Buscador */}
-      <div style={{ 
-        marginBottom: "20px",
-        backgroundColor: "#d1ecf1", // fondo azul claro
-        padding: "15px",
-        borderRadius: "8px",
-        border: "1px solid #bee5eb"
-      }}>
-        <h2>Buscar productos</h2>
-        <input
-          type="text"
-          placeholder="Buscar"
-          value={busqueda}
-          onChange={(e) => setBusqueda(e.target.value)}
-          style={{ padding: "5px" }}
-        />
-        <ul>
-          {productosFiltrados.map((p, index) => (
-            <li key={index} style={{ 
-              marginTop: "5px",
-              padding: "5px",
-              backgroundColor: "#fff",
-              borderRadius: "4px",
-              border: "1px solid #ccc"
-            }}>
-              {p}{" "}
-              <button
-                onClick={() => agregarCarrito(p)}
-                style={{ 
-                  marginLeft: "10px", 
-                  padding: "3px 8px", 
-                  backgroundColor: "#28a745", 
-                  color: "white", 
-                  border: "none", 
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                }}
-              >
-                Agregar
-              </button>
-            </li>
-          ))}
-          {productosFiltrados.length === 0 && <li>No se encontraron productos.</li>}
-        </ul>
-      </div>
-
-      {/* Mensaje de carrito */}
-      {mensajeCarrito && (
-        <p style={{ 
-          color: "green", 
-          fontWeight: "bold", 
-          backgroundColor: "#d4edda", 
-          padding: "5px", 
-          borderRadius: "4px",
-          border: "1px solid #c3e6cb"
-        }}>
-          {mensajeCarrito}
+        <p>
+          Proyecto Final - React JS | Gestión de
+          Productos y Carrito
         </p>
+
+        <div className="stats">
+          <span>
+            👤 Usuario:{" "}
+            {usuario || "Invitado"}
+          </span>
+
+          <span>
+            🛒 Productos: {carrito.length}
+          </span>
+        </div>
+      </header>
+
+      {/* LOGIN */}
+      <div className="login-box">
+        <h2>👤 Login</h2>
+
+        <input
+          type="text"
+          placeholder="Ingresa tu usuario"
+          value={usuario}
+          onChange={(e) =>
+            setUsuario(e.target.value)
+          }
+        />
+
+        {usuario && (
+          <p>
+            Bienvenido, <b>{usuario}</b> 👋
+          </p>
+        )}
+      </div>
+
+      {/* BUSCADOR */}
+      <div className="search-box">
+        <input
+          type="text"
+          placeholder="🔍 Buscar producto..."
+          value={busqueda}
+          onChange={(e) =>
+            setBusqueda(e.target.value)
+          }
+        />
+      </div>
+
+      {/* MENSAJE */}
+      {mensajeCarrito && (
+        <div className="mensaje">
+          {mensajeCarrito}
+        </div>
       )}
 
-      {/* Carrito */}
-      <div style={{ 
-        marginTop: "20px",
-        backgroundColor: "#f8d7da", // fondo rojo claro
-        padding: "15px",
-        borderRadius: "8px",
-        border: "1px solid #f5c6cb"
-      }}>
-        <h2>Carrito</h2>
+      {/* PRODUCTOS */}
+      <div className="productos-grid">
+        {productosFiltrados.map(
+          (producto, index) => (
+            <div
+              className="card"
+              key={index}
+            >
+              <img
+                src={producto.imagen}
+                alt={producto.nombre}
+              />
+
+              <h3>{producto.nombre}</h3>
+
+              <p className="precio">
+                {producto.precio}
+              </p>
+
+              <button
+                onClick={() =>
+                  agregarCarrito(
+                    producto.nombre
+                  )
+                }
+              >
+                🛒 Agregar al carrito
+              </button>
+            </div>
+          )
+        )}
+      </div>
+
+      {/* CARRITO */}
+      <div className="carrito">
+        <h2>
+          🛒 Carrito ({carrito.length})
+        </h2>
+
         {carrito.length === 0 ? (
           <p>Tu carrito está vacío</p>
         ) : (
           <ul>
-            {carrito.map((item, index) => (
-              <li key={index}>{item}</li>
-            ))}
+            {carrito.map(
+              (item, index) => (
+                <li key={index}>
+                  {item}
+
+                  <button
+                    className="btn-eliminar"
+                    onClick={() =>
+                      eliminarDelCarrito(
+                        index
+                      )
+                    }
+                  >
+                    Eliminar
+                  </button>
+                </li>
+              )
+            )}
           </ul>
         )}
       </div>
+
+      {/* FOOTER */}
+      <footer className="footer">
+        <p>
+          Proyecto Final - Lenguajes de
+          Programación Backend
+        </p>
+
+        <p>
+          Desarrollado por Jorge Montoya |
+          React JS
+        </p>
+      </footer>
     </div>
   );
 }
